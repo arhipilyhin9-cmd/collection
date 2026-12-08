@@ -10,7 +10,7 @@
   if (stack && !reduce) {
     const conn = navigator.connection || {};
     const slow = conn.saveData || /(^|-)2g/.test(conn.effectiveType || "");
-    const art = matchMedia("(max-width: 767px)").matches ? $(".st-mob", stack) : $(".st-desk", stack);
+    const art = matchMedia("(max-width: 1023px)").matches ? $(".st-mob", stack) : $(".st-desk", stack);
     const layers = $$(".st-l", art);
     const still = () => stack.classList.add("is-static"); // запасной вариант: статичный кадр
     if (slow || layers.length !== 3) still();
