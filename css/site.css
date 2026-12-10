@@ -211,8 +211,7 @@ h1 span+span{animation-delay:.2s}
 .crumbs [aria-current]{padding:8px 0}
 
 .seen{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
-.seen li{position:relative;padding:13px 0 13px 26px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;color:var(--c74)}
-.seen li:before{content:"";position:absolute;left:0;top:1.45em;width:12px;height:1px;background:var(--acc)}
+.seen li{position:relative;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;color:var(--c74)}
 .num{font-family:'Tenor',Georgia,serif;font-size:13px;letter-spacing:.12em;color:var(--acc-t);margin-bottom:14px}
 
 .kst{padding:clamp(80px,8vw,128px) var(--pad);background:var(--bg2);border-top:1px solid rgba(239,231,221,.06)}
@@ -339,7 +338,7 @@ h1 span+span{animation-delay:.2s}
 
   .ph{min-height:min(84svh,640px);padding-top:120px;padding-bottom:36px}
   .ph:not(.ph-plain):before{background:linear-gradient(rgba(13,9,6,.55),rgba(13,9,6,0) 20%,rgba(13,9,6,.2) 42%,rgba(13,9,6,.88) 74%,rgba(13,9,6,.94))}
-  .ph-plain{padding-top:112px}
+  .ph-plain{min-height:0;padding-top:112px}
   .ph h1{font-size:clamp(30px,8.4vw,40px)}
   .crumbs ol{margin-bottom:16px}
   .krow{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:56px}
@@ -393,7 +392,6 @@ h1 span+span{animation-delay:.2s}
 .det-one{margin:0;max-width:500px}
 .det-one img,.det-i img{width:100%;height:auto;background:var(--ink)}
 .det figcaption{display:flex;gap:12px;align-items:baseline;margin-top:14px;font-size:15px;line-height:1.55;color:var(--cream)}
-.det-one figcaption:before{content:"";flex:none;width:22px;height:1px;background:var(--acc);transform:translateY(-4px)}
 .det figcaption b,.det-nav b,.dm b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:500 11px/1 'Manrope',sans-serif;letter-spacing:0}
 .det figcaption b{background:rgba(239,231,221,.1);color:var(--cream)}
 /* метка: размерная линия с засечками над местом детали */
@@ -480,18 +478,21 @@ a.dm:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
 .gal figure.p2{grid-column:span 3}
 .gal figure.p3{grid-column:span 2}
 .gal figure.land{grid-column:1/-1}
-/* /proekty/: небольшие разделы в одной сетке */
-.pgrp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,5vw,80px) 14px;align-items:end}
+/* /proekty/: небольшие разделы (1-2 работы) одним рядом, колонок столько же, сколько работ */
+.pgrp-row{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(48px,5vw,80px) 14px;align-items:end}
 .pgrp-row .pgrp{grid-column:span var(--n);margin-bottom:0}
 .pgrp-row .cards{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.pcta{grid-column:span var(--n);align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(28px,3vw,48px);background:radial-gradient(70% 90% at 100% 100%,rgba(214,170,120,.12),rgba(0,0,0,0) 65%),var(--bg2);border:1px solid rgba(239,231,221,.08)}
-.pcta p{margin:16px 0 28px;max-width:30em;font-size:16px;line-height:1.7;color:var(--c74)}
-.pcta h2{font-size:clamp(26px,2.5vw,40px);line-height:1.1}
+.pgrp-row .pgrp h2{font-size:clamp(24px,2.1vw,34px)}
+.pgrp-row .card .cap .h{font-size:clamp(19px,1.45vw,21px)}
+.cta-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.cta-act .lnk{margin-top:0}
+@media (min-width:761px) and (max-width:1100px){.pgrp-row{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrp-row .pgrp{grid-column:span min(var(--n),2)}.pgrp-row .cards{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}}
+@media (max-width:760px){.cta-act{gap:8px 32px}}
 @media (max-width:760px){
   .gal{grid-template-columns:minmax(0,1fr)}
   .gal figure.p2,.gal figure.p3,.gal figure.land{grid-column:auto}
   .pgrp-row{grid-template-columns:minmax(0,1fr)}
-  .pgrp-row .pgrp,.pcta{grid-column:auto}
+  .pgrp-row .pgrp{grid-column:auto}
   .pgrp-row .cards{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
@@ -534,7 +535,7 @@ a.dm:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
   .dirs-dots i.on{background:var(--cream)}
   .what h2{font-size:clamp(30px,8.6vw,38px)}
   /* основной текст на телефоне около 17 px */
-  .lead,.ledger dd,.steps p,.sal-lead,.seen li,.smp-h p,.cta p,.det-head p,.pcta p,.det figcaption{font-size:17px}
+  .lead,.ledger dd,.steps p,.sal-lead,.seen li,.smp-h p,.cta p,.det-head p,.det figcaption{font-size:17px}
 }
 /* подписи под фото - строчными, это предложения, а не метки */
 .stage figcaption,.work-ph figcaption,.sal-ph figcaption{text-transform:none;letter-spacing:.01em;font-size:13.5px;font-weight:400;line-height:1.5}
