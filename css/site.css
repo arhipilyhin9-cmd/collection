@@ -8,21 +8,23 @@
 @font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(../fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+2116}
 @font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(../fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
 
-:root{--pad:clamp(18px,2.4vw,36px);--ink:#15110d;--bg:#17120f;--bg2:#1b1511;--cream:#efe7dd;--c74:rgba(239,231,221,.74);--c62:rgba(239,231,221,.62);--c55:rgba(239,231,221,.58);--line:rgba(239,231,221,.2);--acc:#d63c54;--acc-t:#e45a6f;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
+:root{--pad:clamp(18px,2.4vw,36px);--ink:#15110d;--bg:#17120f;--bg2:#1b1511;--cream:#efe7dd;--c74:rgba(239,231,221,.86);--c62:rgba(239,231,221,.76);--c55:rgba(239,231,221,.64);--line:rgba(239,231,221,.2);--acc:#d63c54;--acc-t:#e45a6f;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--cream);font:400 16px/1.6 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.D{font-family:'Tenor',Georgia,serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+.D{font-family:'Tenor',Georgia,serif;font-weight:400;letter-spacing:.01em}
+.U{text-transform:uppercase;letter-spacing:.02em}
+h1,h2,h3,.D{hyphens:none;-webkit-hyphens:none;text-wrap:balance}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .nw{white-space:nowrap}
 :focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
 svg{display:block}
 h1,h2,h3,p,dd,dt,li,figcaption,.menu nav a,.seg label,.cap .h,.cap .s,.chips a,.crumbs a{overflow-wrap:anywhere}
 .cap>span{min-width:0}
-@media (max-width:420px){h1,h2,.menu nav a{hyphens:auto}.ledger .nw,.menu .nw{white-space:normal}}
+@media (max-width:420px){.ledger .nw,.menu .nw{white-space:normal}}
 
 /* ---------- шапка (только сверху, лежит на обложке) ---------- */
 .top{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(24px,3.4vw,48px);padding:22px var(--pad) 20px;border-bottom:1px solid rgba(239,231,221,.14);animation:fade 1s .2s both}
@@ -87,15 +89,17 @@ h1 span+span{animation-delay:.2s}
 .what-meta{display:flex;align-items:center;gap:18px;margin-bottom:clamp(40px,4.5vw,64px);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--c55)}
 .what-meta hr{flex:1;border:0;border-top:1px solid rgba(239,231,221,.18)}
 .what-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,5vw,96px);align-items:end;margin-bottom:clamp(48px,5.5vw,84px)}
-.what h2{font-size:clamp(32px,3.6vw,58px);line-height:1.08;color:var(--c62)}
-.what h2 em{font-style:normal;color:var(--cream);position:relative;display:inline-block;margin-bottom:.55em}
+.what h2{font-size:clamp(32px,3.6vw,58px);line-height:1.14;color:var(--cream)}
+/* размерная линия идёт под словами и переносится вместе с ними: фон с засечками на каждой строке */
+.what h2 em{font-style:normal;color:var(--cream);padding-bottom:.42em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--acc),var(--acc)) 0 calc(100% - 6px)/100% 1.5px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 100%/1.5px 13px no-repeat,linear-gradient(var(--acc),var(--acc)) 100% 100%/1.5px 13px no-repeat;transition:background-size 1.3s .2s cubic-bezier(.6,.1,.2,1)}
+.js .what h2 em.dimw:not(.in){background-size:0 1.5px,1.5px 13px,1.5px 13px}
 .what h2 s{text-decoration:none;color:rgba(239,231,221,.42)}
 .dim{position:absolute;left:0;right:0;bottom:-.6em;height:14px;color:rgba(239,231,221,.72);transform-origin:left;transition:transform 1.3s .2s cubic-bezier(.6,.1,.2,1)}
 .dim:before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:currentColor}
 .dim i{position:absolute;top:0;left:0;width:1px;height:13px;background:currentColor}
 .dim i+i{left:auto;right:0}
 .js .dim:not(.in){transform:scaleX(0)}
-.what-side p{font-size:16.5px;line-height:1.75;color:var(--c74);max-width:32em}
+.what-side p{font-size:17px;line-height:1.7;color:var(--cream);max-width:30em}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
 .facts div{border-top:1px solid rgba(239,231,221,.22);padding-top:16px}
 .facts dt{font-size:clamp(28px,2.5vw,42px);line-height:1}
@@ -503,3 +507,46 @@ a.dm:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
   .ph-soft{flex-direction:column;justify-content:flex-end;align-items:stretch}
   .ph-soft .ph-cap{position:relative;right:auto;top:auto;bottom:auto;order:2;margin-top:22px;max-width:none}
 }
+
+/* ---------- карточки работ в блоке "Что мы делаем" ---------- */
+.wcard{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink);isolation:isolate}
+.wcard.big{grid-row:span 2}
+.wcard picture{position:absolute;inset:0;z-index:-2}
+.wcard img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);filter:brightness(var(--br,1));transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
+.wcard:hover img{transform:scale(1.04)}
+.wcard:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(13,9,6,0) 34%,rgba(13,9,6,.62) 58%,rgba(13,9,6,.9) 76%,rgba(13,9,6,.94))}
+.wcard:after{content:"";position:absolute;inset:0;border:1px solid rgba(239,231,221,.16);pointer-events:none;transition:border-color .4s}
+.wcard:hover:after,.wcard:focus-visible:after{border-color:rgba(239,231,221,.4)}
+.wc-t{display:block;padding:clamp(22px,2.2vw,34px);max-width:30em}
+.wc-l{display:block;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,231,221,.84)}
+.wc-h{display:block;margin-top:10px;font-size:clamp(24px,2.1vw,34px);line-height:1.15;color:var(--cream)}
+.wc-a{display:inline-block;margin-top:18px;padding-bottom:5px;font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;box-shadow:inset 0 -1px 0 rgba(239,231,221,.55);transition:box-shadow .4s}
+.wcard:hover .wc-a,.wcard:focus-visible .wc-a{box-shadow:inset 0 -1px 0 var(--cream)}
+.dirs-dots{display:none}
+@media (max-width:760px){
+  .dirs{display:grid;grid-template-columns:none;grid-template-rows:none;grid-auto-flow:column;grid-auto-columns:82%;gap:10px;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+  .dirs::-webkit-scrollbar{display:none}
+  .wcard,.wcard.big{grid-row:auto;aspect-ratio:4/5;min-height:0;scroll-snap-align:start}
+  .wc-t{padding:22px 20px}
+  .wc-h{font-size:clamp(24px,6.6vw,28px)}
+  .js .dirs-dots{display:flex;gap:8px;margin-top:18px}
+  .dirs-dots i{width:28px;height:2px;background:rgba(239,231,221,.22);transition:background .3s}
+  .dirs-dots i.on{background:var(--cream)}
+  .what h2{font-size:clamp(30px,8.6vw,38px)}
+  /* основной текст на телефоне около 17 px */
+  .lead,.ledger dd,.steps p,.sal-lead,.seen li,.smp-h p,.cta p,.det-head p,.pcta p,.det figcaption{font-size:17px}
+}
+/* подписи под фото - строчными, это предложения, а не метки */
+.stage figcaption,.work-ph figcaption,.sal-ph figcaption{text-transform:none;letter-spacing:.01em;font-size:13.5px;font-weight:400;line-height:1.5}
+.smp-g figcaption,.card-s figcaption{color:var(--c74)}
+/* подпись карточки проекта - факт строкой, не прописными */
+.card .cap .s{text-transform:none;letter-spacing:.01em;font-size:13.5px;font-weight:400;line-height:1.45;color:rgba(239,231,221,.9)}
+/* меню: пункты прописными, как были; на узком экране с крупным шрифтом длинное слово переносится по слогам (это навигация, не заголовок) */
+.menu nav a{text-transform:uppercase;letter-spacing:.02em}
+@media (max-width:420px){.menu nav a.D{hyphens:auto;-webkit-hyphens:auto}}
+/* карточка работы растёт по тексту: без overflow:hidden у самой карточки, обрезку делает рамка фото */
+.wcard{overflow:visible}
+.wcard picture{overflow:hidden}
+.wc-h,.wc-a,.wc-l{overflow-wrap:anywhere}
+.wc-a{max-width:100%}
+@media (max-width:760px){.wcard,.wcard.big{min-height:auto}}
