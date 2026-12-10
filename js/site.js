@@ -35,6 +35,18 @@
     open(marks[0].dataset.det, false);
   }
 
+  // Лента работ на телефоне: индикатор под лентой показывает, какая карточка перед глазами.
+  const dirs = document.querySelector(".dirs"), dots = document.querySelectorAll(".dirs-dots i");
+  if (dirs && dots.length) {
+    const cards = [...dirs.children];
+    const mark = () => {
+      const x = dirs.scrollLeft, w = cards[0].offsetWidth || 1;
+      const k = x + dirs.clientWidth >= dirs.scrollWidth - 4 ? cards.length - 1 : Math.round(x / (w + 10));
+      dots.forEach((d, i) => d.classList.toggle("on", i === k));
+    };
+    dirs.addEventListener("scroll", mark, { passive: true }); mark();
+  }
+
   // Карта Яндекса грузится только по нажатию, в границах кадра.
   const mb = document.querySelector("[data-map]");
   if (mb) mb.addEventListener("click", e => {
@@ -44,7 +56,7 @@
     box.classList.add("map-on"); box.replaceChildren(f);
   });
 
-  const els = document.querySelectorAll(".rv, .dim");
+  const els = document.querySelectorAll(".rv, .dim, .dimw");
   const show = el => el.classList.add("in");
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(show); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
