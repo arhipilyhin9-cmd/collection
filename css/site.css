@@ -88,7 +88,7 @@ h1 span+span{animation-delay:.2s}
 .what>*{position:relative;max-width:1440px;margin-left:auto;margin-right:auto}
 .what-meta{display:flex;align-items:center;gap:18px;margin-bottom:clamp(40px,4.5vw,64px);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--c55)}
 .what-meta hr{flex:1;border:0;border-top:1px solid rgba(239,231,221,.18)}
-.what-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,5vw,96px);align-items:end;margin-bottom:clamp(48px,5.5vw,84px)}
+.what-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,5vw,96px);align-items:center;margin-bottom:clamp(48px,5.5vw,84px)}
 .what h2{font-size:clamp(32px,3.6vw,58px);line-height:1.14;color:var(--cream)}
 /* размерная линия идёт под словами и переносится вместе с ними: фон с засечками на каждой строке */
 .what h2 em{font-style:normal;color:var(--cream);padding-bottom:.42em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--acc),var(--acc)) 0 calc(100% - 6px)/100% 1.5px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 100%/1.5px 13px no-repeat,linear-gradient(var(--acc),var(--acc)) 100% 100%/1.5px 13px no-repeat;transition:background-size 1.3s .2s cubic-bezier(.6,.1,.2,1)}
@@ -385,7 +385,7 @@ h1 span+span{animation-delay:.2s}
 
 /* ---------- кухня по деталям ---------- */
 .det{padding:clamp(80px,8vw,128px) var(--pad);background:radial-gradient(50% 55% at 0% 0%,rgba(214,170,120,.08),rgba(0,0,0,0) 65%),var(--bg);border-top:1px solid rgba(239,231,221,.06)}
-.det-in{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,4vw,72px);align-items:end}
+.det-in{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,4vw,72px);align-items:center}
 .det h2{font-size:clamp(28px,2.9vw,46px);line-height:1.1}
 .det-head p{margin-top:22px;font-size:16.5px;line-height:1.75;color:var(--c74);max-width:24em}
 .det-ov{position:relative;margin:0;background:var(--ink)}
