@@ -560,3 +560,25 @@ a.dm:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
 .sal-card img{object-position:50% 40%}
 .sal-card:before{background:linear-gradient(rgba(13,9,6,0) 46%,rgba(13,9,6,.6) 68%,rgba(13,9,6,.88) 86%,rgba(13,9,6,.92))}
 @media (max-width:760px){.sal-card{aspect-ratio:1.15}.sal-card img{object-position:62% 50%}.sal-card:before{background:linear-gradient(rgba(13,9,6,0) 52%,rgba(13,9,6,.62) 70%,rgba(13,9,6,.9) 88%)}.sal-card .wc-t{padding:16px 18px 18px}.sal-card .wc-h{margin-top:6px;font-size:clamp(21px,6vw,25px)}.sal-card .wc-a{margin-top:12px}}
+
+/* 11.12: простые шапки на ПК - ближе к хедеру, справа кадр проекта (согласовано с GPT) */
+@media (min-width:761px){
+  .ph-plain{padding-top:140px}
+  .ph-side .ph-t{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,5vw,90px);align-items:stretch}
+  .ph-tx{display:flex;flex-direction:column}
+  .ph-tx .kick{margin-top:auto;padding-top:28px}
+  .ph-list{padding-bottom:48px}
+  .ph-list .ph-t{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(40px,6vw,120px);align-items:end}
+  .ph-list .crumbs,.ph-list .kick{grid-column:1/-1}
+  .ph-list .lead{justify-self:end;margin:0 0 .4em}
+  .ph-list+.pj-wrap{padding-top:36px}
+  .ph-list+.pj-wrap .chips{margin-bottom:40px}
+  .ph-fig{margin:0;height:clamp(300px,30vw,440px);aspect-ratio:var(--ar);max-width:44vw;overflow:hidden;background:var(--bg);animation:upt 1.2s .2s var(--ease) both}
+  .ph-fig picture{display:block;height:100%}
+  .ph-fig img{display:block;width:100%;height:100%;object-fit:cover}
+  .ph-fig.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none}
+  .gal figure.hd{display:none}
+  .gal figure.one{grid-column:1/-1}
+  .pjp-in.one{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:760px){.ph-fig{display:none}}
